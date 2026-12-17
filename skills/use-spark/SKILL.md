@@ -26,6 +26,8 @@ spark <command> [options]
 
 **JSON output:** add `--json` to any command to get its result as JSON instead of text - the same data, with full (untruncated) values, snake_case keys, and ISO 8601 dates. A failure prints `{"error": {"message": "…"}}` on stdout and exits non-zero. Prefer the default text when you only need to read the result; use `--json` when you need to process it (e.g. `spark emails --json | jq '.emails[].id'`). Fields are only ever added, never renamed or removed.
 
+**Paging in JSON.** Paged lists (`emails`, `search` without a topic, `meetings`, `templates`, `history`) carry a `page` object with `page`, `total_pages`, `total_count` and `has_more`. Another page exists while `page` is less than `total_pages`: ask for it with `--page`. `has_more` does not mean another page exists. It means the listing reached its result cap, so `total_count` and `total_pages` are lower bounds.
+
 ## Commands
 
 | Command | Description |
